@@ -2,7 +2,17 @@
 A State is a wrapper that wraps a state of a given type and provides various utilities for observing and updating the State.
 
 # Creating a State
-To create a state, simply instantiate a State<T> where T is the desired state class. 
+A State can be instantiated two different ways.
+
+## Automatic
+With automatic instantiation, the provided type is instantiated automatically. In this case, the provided type _must_ have a public parameterless constructor.
 ```c#
 var state = new State<User>();
+```
+
+## Manual
+With manual instantiation, the provided type is passed into the constructor. In this case, the provided type _must_ either have a public parameterless constructor, or implement [IClonable](https://docs.microsoft.com/en-us/dotnet/api/system.icloneable?view=net-6.0).
+```c#
+var user = new User();
+var state = new State(user);
 ```
