@@ -17,7 +17,7 @@ var user = new User();
 var state = new State(user);
 ```
 
-# Observing a State
+# Observing State Changes
 When observing a state, you can either be notified of changes to all properties, or to changes of specific properties.
 
 ## All Properties
@@ -36,4 +36,23 @@ state.OnChange(state => state.FirstName, (newValue, oldValue) =>
 {
    // ...
 });
+```
+
+# Updating State Values
+When updating state values, you can either update individual properties, or update multiple properties at once.
+
+## Individual Properties
+When updating an individual property, the first parameter should specify the parameter to update, the second parameter should specify the new value. This will trigger a state rebuild which will notify all observers of state changes. 
+```c#
+state.Update(state => state.FirstName, "Milton");
+```
+
+## Multiple Properties
+When updating multiple properties, a IStateUpdateBuilder is provided to update multiple properties. This will trigger a state rebuild which will notify all observers of state changes.
+```c#
+state.Update(builder => 
+{
+  builder.Update(state => state.FirstName, "Milton");
+  builder.Update(state => state.Enabled, true);
+}); 
 ```
