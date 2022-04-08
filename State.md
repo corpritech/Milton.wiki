@@ -16,3 +16,24 @@ With manual instantiation, the provided type is passed into the constructor. In 
 var user = new User();
 var state = new State(user);
 ```
+
+# Observing a State
+When observing a state, you can either be notified of changes to all properties, or to changes of specific properties.
+
+## All Properties
+When observing changes for all properties, the next state is provided to the observer.
+```c#
+state.OnChange(newState => 
+{
+   // ...
+});
+```
+
+## Specific Properties
+When observing changes for specific properties, the new value and old value are provided to the observer.
+```c#
+state.OnChange(state => state.FirstName, (newValue, oldValue) => 
+{
+   // ...
+});
+```
