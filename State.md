@@ -1,5 +1,8 @@
 # What is a State?
-A State is a wrapper that wraps a state of a given type and provides various utilities for observing and updating the State.
+A `State` is a wrapper that wraps an object of a given type and provides various utilities for observing and updating the State.
+
+## Immutability
+A State's `CurrentState` property, and the values therein are immutable by design.
 
 # Creating a State
 A State can be instantiated two different ways.
@@ -48,7 +51,7 @@ state.UpdateAsync(state => state.FirstName, "Milton");
 ```
 
 ## Multiple Properties
-When updating multiple properties, a IStateUpdateBuilder is provided to update multiple properties. This will trigger a state rebuild which will notify all observers of state changes.
+When updating multiple properties, a `IStateUpdateBuilder` is provided to update multiple properties. This will trigger a state rebuild which will notify all observers of state changes.
 ```c#
 state.UpdateAsync(builder => 
 {
