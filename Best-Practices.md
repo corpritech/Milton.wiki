@@ -10,3 +10,21 @@
   * Public setters allow state to be mutated.
 * **Don't** use overly broad state classes.
   * Overly broad state classes will result in less efficient rebuilds due to their size and number of observers.
+
+Good Example
+```c#
+public class CurrentUser
+{
+  public int Id { get; init; }
+  public string FirstName { get; init; } = "Unknown";
+}
+```
+
+Bad Example
+```c#
+public class GlobalState
+{
+  public int CurrentUserId { get; s;et }
+  public string CurrentUserFirstName { get; set; } = "Unknown";
+}
+```
