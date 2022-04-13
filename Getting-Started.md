@@ -1,4 +1,4 @@
-# The Common Configuration
+# The Common Configuration (Using Microsoft Dependency Injection)
 Under normal circumstances, Milton is added to the dependency injection service collection during application startup. Afterwards, `State` instances can be injected using the `IState` interface.
 
 ## Step 1 - Add Milton to the Service Collection
