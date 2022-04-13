@@ -41,3 +41,7 @@ public class UserService
     }
 }
 ```
+
+## Conclusion
+
+This concludes the steps for installing Milton into an existing .NET application. To add additional state types, simply repeat steps 2 and 3 as needed.
