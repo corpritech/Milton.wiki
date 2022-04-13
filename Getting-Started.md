@@ -3,7 +3,7 @@ Under normal circumstances, Milton is added to the service collection during app
 
 ## Step 1 - Add Milton to the Service Collection
 
-Adding Milton to the service collection allows `State` instances to be injected at runtime. 
+Adding Milton to the service collection allows [`State`](State) instances to be injected at runtime. 
 
 1. Install the `CorpriTech.Milton.Extensions.Microsoft.DependencyInjection` nuget package.
    ```
