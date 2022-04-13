@@ -20,6 +20,12 @@ var user = new User();
 var state = new State(user);
 ```
 
+# Accessing State Values
+State values are accessible under the immutable `CurrentState` property.
+```c#
+var currentFirstName = state.CurrentState.FirstName;
+```
+
 # Observing State Changes
 When observing a state, you can either be notified of changes to all properties, or to changes of specific properties.
 
