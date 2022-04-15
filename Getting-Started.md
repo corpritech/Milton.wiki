@@ -73,6 +73,57 @@ public class MySingletonService
 }
 ```
 
+## Step 4 - Observe State Changes
+
+Observing state changes allows you to be notified whenever a specific property within the state changes. It is also possible to observe the state as a whole, however it is recommended to observe only the specific properties required.
+
+### Within Services
+
+Observing a state change from within a service is fairly straight forward. 
+
+```c#
+public class UserService
+{
+    public UserService(IState<CurrentUserState> currentUserState)
+    {
+        currentUserState.OnChange(state => state.UserName, HandleUserNameChange);
+    }
+
+    public void HandleUserNameChange(string newValue, string oldValue)
+    {
+        // ...
+    }
+}
+```
+
+### Within Components
+
+To observe state changes from within components, it is recommended to install the `CorpriTech.Milton.Extensions.AspNetCore.Components` as it includes several useful helper functions which can help automate `EventCallback` usage, eliminating the requirement to call `StateHasChanged` manually.
+
+```c#
+@inject IState<CurrentUserState> _currentUserState;
+
+<span>@_userName</span>
+
+@code
+{
+    private string _userName;
+
+    protected override Task OnInitializedAsync()
+    {
+        _userName = _currentUserState.CurrentState.UserName;
+        
+        _currentUserState.OnChange(this, state => state.UserName, HandleUserNameChange); // Automatically creates an EventCallback for this component.
+    }
+
+    private async Task HandleUserNameChange(PropertyUpdateEvent<string> propertyUpdateEvent)
+    {
+        _userName = propertyUpdateEvent.NewValue;
+        // Calling StateHasChanged() is unnecessary. 
+    }
+}
+```
+
 ## Conclusion
 
 This concludes the steps for installing Milton into an existing .NET application. To add additional state types, simply repeat steps 2 and 3 as needed.
