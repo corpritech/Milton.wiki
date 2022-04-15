@@ -108,7 +108,6 @@ To observe state changes from within components, it is recommended to install th
 
 ```c#
 @using Milton.Abstractions;
-@using Microsoft.AspNetCore.Components.Extensions;
 @inject IState<CurrentUserState> _currentUserState;
 
 <span>@_userName</span>
