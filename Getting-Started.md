@@ -38,7 +38,7 @@ public class CurrentUserState
 
 ## Step 3 - Inject the State where Needed
 
-Milton will construct a singleton State wrapping the custom state class.
+Milton will construct a State wrapping the custom state class.
 
 ```c#
 public class UserService
