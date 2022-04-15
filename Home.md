@@ -4,7 +4,7 @@ Milton is a state container generator that helps automate the process of creatin
 
 # Why was Milton Created?
 
-We created Milton because we wanted an easy way to quickly create state containers on the fly. We also wanted to design a state container that could make full use of the features C# offers. With Milton we are able to utilize dependency injection to quickly create singleton state containers, each containing an immutable state with the ability to observe individual property changes.
+We created Milton because we wanted an easy way to quickly create state containers on the fly. We also wanted to design a state container that could make full use of the features C# offers. With Milton we are able to utilize dependency injection to quickly create state containers, each containing an immutable state with the ability to observe individual property changes.
 
 # Getting Started
 
