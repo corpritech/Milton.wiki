@@ -101,6 +101,8 @@ public class UserService
 To observe state changes from within components, it is recommended to install the `CorpriTech.Milton.Extensions.AspNetCore.Components` as it includes several useful helper functions which can help automate `EventCallback` usage, eliminating the requirement to call `StateHasChanged` manually.
 
 ```c#
+@using Milton.Abstractions;
+@using Microsoft.AspNetCore.Components.Extensions;
 @inject IState<CurrentUserState> _currentUserState;
 
 <span>@_userName</span>
