@@ -26,13 +26,13 @@ builder.Services.AddMilton(ServiceLifetime.Singleton);
 
 ## Step 2 - Build a Cool State Class
 
-The state class will hold all of the values for a specific state. It should be designed with [best practices](Best-Practices) in mind.
+The state class will hold all of the values for a specific state. It should be designed with [best practices](Best-Practices) in mind. For our state, we will keep it simple and to the point. We will use private setters for state properties to avoid accidental mutations. Milton will use reflection to assign these values internally during updates.
 
 ```c#
 public class CurrentUserState
 {
-    public int Id {get; init;}
-    public string UserName {get; init;} = "Unknown";
+    public int Id {get; private set;}
+    public string UserName {get; private set;} = "Unknown";
 }
 ```
 
