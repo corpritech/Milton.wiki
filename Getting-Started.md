@@ -31,8 +31,8 @@ The state class will hold all of the values for a specific state. It should be d
 ```c#
 public class CurrentUserState
 {
-    public int Id {get; private set;}
-    public string UserName {get; private set;} = "Unknown";
+    public int Id { get; private set; }
+    public string UserName { get; private set; } = "Unknown";
 }
 ```
 
