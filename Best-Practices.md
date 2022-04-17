@@ -2,8 +2,10 @@
 
 * **Do** use properties instead of fields.
   * Fields are not supported.
-* **Do** use init-only setters for properties.
-  * Using init-only setters prevents accidental mutations.
+* **Do** use public getters for properties.
+  * Using properties with backing fields might break updates.
+* **Do** use private setters for properties.
+  * Using private setters prevents accidental mutations.
 * **Do** keep state classes concise feature focused.
   * Keeping state classes small and feature focused improves organization and efficiency.
 * **Do** use read-only value/enumerable types.
@@ -17,9 +19,9 @@ Good Example
 ```c#
 public class CurrentUser
 {
-  public int Id { get; init; }
-  public string FirstName { get; init; } = "Unknown";
-  public IEnumerable<string> Permissions { get; init; } = new List();
+  public int Id { get; private set; }
+  public string FirstName { get; private set; } = "Unknown";
+  public IEnumerable<string> Permissions { get; private set; } = new List();
 }
 ```
 
@@ -27,9 +29,11 @@ Bad Example
 ```c#
 public class GlobalState
 {
-  public int CurrentUserId { get; set; }
+  public int _currentUserId { private get; set; }
   public string CurrentUserFirstName { get; set; } = "Unknown";
   public List<string> Permissions { get; set; } = new();
+
+  public int CurrentUserId => _currentUserId;
 }
 ```
 
