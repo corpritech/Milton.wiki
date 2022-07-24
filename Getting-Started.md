@@ -41,7 +41,7 @@ public class CurrentUserState
 Milton will construct a State wrapping the custom state class.
 
 ```c#
-using CorpriTech.Milton.Abstractions;
+using CorpriTech.Milton;
 
 public class UserService
 {
@@ -59,7 +59,7 @@ public class UserService
 Because Milton uses scoped `IState` instances by default, accessing a state within a singleton service can be difficult. To make this easy, we have created a singleton `IStateAccessor` instance which can be injected at runtime into singleton services.
 
 ```c#
-using CorpriTech.Milton.Abstractions;
+using CorpriTech.Milton;
 
 public class MySingletonService
 {
@@ -86,7 +86,7 @@ Observing state changes allows you to be notified whenever a specific property w
 Observing a state change from within a service is fairly straight forward. 
 
 ```c#
-using CorpriTech.Milton.Abstractions;
+using CorpriTech.Milton;
 
 public class UserService
 {
@@ -107,7 +107,9 @@ public class UserService
 To observe state changes from within components, it is recommended to install the `CorpriTech.Milton.Extensions.AspNetCore.Components` as it includes several useful helper functions which can help automate `EventCallback` usage, eliminating the requirement to call `StateHasChanged` manually.
 
 ```c#
-@using Milton.Abstractions;
+@using Milton;
+@using Milton.Extensions;
+
 @inject IState<CurrentUserState> _currentUserState;
 
 <span>@_userName</span>
